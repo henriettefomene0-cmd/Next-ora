@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nexora – Filières</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --primary: #2563eb;
+    --primary-gradient: linear-gradient(135deg, #3b82f6 0%, #10b981 100%);
+    --green: #10b981;
+    --navy: #0f172a;
+    --white: #ffffff;
+    --text-main: #1e293b;
+    --text-muted: #64748b;
+    --border: #e2e8f0;
+    --card-bg: #ffffff;
+    --badge-red: #ef4444;
+    --shadow-sm: 0 1px 4px rgba(0,0,0,0.07);
+    --shadow-md: 0 4px 18px rgba(0,0,0,0.10);
+    
+    --radius: 14px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { overflow-x: hidden; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: #f0f4ff;
+    color: var(--text-main);
+    min-height: 100vh;
+    display: flex;
+    overflow-x: hidden;
+    max-width: 100vw;
+    position: relative;
+  }
+
+  /* ── MAIN ── */
+  .main {
+    flex: 1;
+    padding: 28px 32px 40px; min-height: 100vh;
+    min-width: 0; overflow-x: hidden;
+    max-width: 100vw;
+  }
+
+  /* ── TOP BAR ── */
+  .topbar {
+    display: flex; align-items: center;
+    justify-content: space-between; margin-bottom: 28px;
+  }
+  .topbar-left .greeting {
+    font-size: 14px; color: var(--text-muted);
+    display: flex; align-items: center; gap: 5px;
+  }
+  .topbar-left .page-title {
+    font-family: 'Poppins', sans-serif;
+    font-size: 22px; font-weight: 700; color: var(--text-main);
+  }
+  .topbar-right { display: flex; align-items: center; gap: 14px; }
+  .search-bar {
+    display: flex; align-items: center; gap: 8px;
+    background: var(--white); border: 1.5px solid var(--border);
+    border-radius: 24px; padding: 8px 16px;
+    width: 220px; max-width: 100%;
+  }
+  .search-bar input {
+    border: none; outline: none; font-size: 13px;
+    background: transparent; color: var(--text-main);
+    width: 100%; font-family: 'Nunito', sans-serif;
+  }
+  .search-bar input::placeholder { color: #b0bec5; }
+
+  .profile-link {
+    display: block; width: 42px; height: 42px;
+    border-radius: 50%; overflow: hidden; position: relative;
+    border: 2px solid var(--green); flex-shrink: 0;
+  }
+  .profile-avatar-placeholder {
+    width: 100%; height: 100%;
+    background: var(--primary-gradient);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px; font-weight: 700; color: #fff;
+  }
+  .online-dot {
+    position: absolute; bottom: 2px; right: 2px;
+    width: 10px; height: 10px;
+    background: var(--green); border-radius: 50%;
+    border: 2px solid #fff;
+  }
+
+  /* ── PAGE HERO ── */
+  .page-hero {
+    background: linear-gradient(120deg, #0d1b4b 0%, #1a3a7c 45%, #0e6e47 100%);
+    border-radius: 18px; padding: 28px 36px;
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 32px; position: relative; overflow: hidden;
+  }
+  .page-hero-text h2 {
+    font-family: 'Poppins', sans-serif;
+    font-size: 26px; font-weight: 800; color: #fff; line-height: 1.2;
+  }
+  .page-hero-text h2 span { color: var(--green); }
+  .page-hero-text p {
+    color: rgba(255,255,255,.82); font-size: 14px;
+    margin-top: 8px; line-height: 1.6;
+  }
+  .page-hero-badge {
+    background: rgba(255,255,255,.15);
+    backdrop-filter: blur(8px);
+    border-radius: 12px; padding: 16px 22px;
+    text-align: center; color: #fff;
+  }
+  .page-hero-badge .num {
+    font-family: 'Poppins', sans-serif;
+    font-size: 36px; font-weight: 800; color: var(--green);
+  }
+  .page-hero-badge .label { font-size: 12px; opacity: .85; margin-top: 2px; }
+
+  /* ── SECTION TITLE ── */
+  .section-header {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 18px;
+  }
+  .section-header h3 {
+    font-family: 'Poppins', sans-serif;
+    font-size: 17px; font-weight: 700; color: var(--text-main);
+  }
+  .section-header .count-badge {
+    background: var(--primary-gradient);
+    color: #fff; font-size: 12px; font-weight: 700;
+    border-radius: 20px; padding: 3px 12px;
+  }
+
+  /* ── FILIÈRES GRID ── */
+  .filieres-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+    gap: 16px;
+    margin-bottom: 40px;
+  }
+
+  .filiere-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 18px 16px 15px;
+    text-decoration: none; color: var(--text-main);
+    box-shadow: var(--shadow-sm);
+    border-top: 4px solid transparent;
+    transition: box-shadow .2s, transform .2s;
+    display: block; position: relative;
+  }
+  .filiere-card:hover { box-shadow: var(--shadow-md); transform: translateY(-3px); }
+
+  /* Colors for 20 cards */
+  .filiere-card.c1  { border-color: #10b981; }
+  .filiere-card.c2  { border-color: #3b82f6; }
+  .filiere-card.c3  { border-color: #8b5cf6; }
+  .filiere-card.c4  { border-color: #f59e0b; }
+  .filiere-card.c5  { border-color: #ef4444; }
+  .filiere-card.c6  { border-color: #06b6d4; }
+  .filiere-card.c7  { border-color: #ec4899; }
+  .filiere-card.c8  { border-color: #14b8a6; }
+  .filiere-card.c9  { border-color: #a855f7; }
+  .filiere-card.c10 { border-color: #f97316; }
+  .filiere-card.c11 { border-color: #0ea5e9; }
+  .filiere-card.c12 { border-color: #84cc16; }
+  .filiere-card.c13 { border-color: #d97706; }
+  .filiere-card.c14 { border-color: #6366f1; }
+  .filiere-card.c15 { border-color: #e11d48; }
+  .filiere-card.c16 { border-color: #0891b2; }
+  .filiere-card.c17 { border-color: #7c3aed; }
+  .filiere-card.c18 { border-color: #059669; }
+  .filiere-card.c19 { border-color: #b45309; }
+  .filiere-card.c20 { border-color: #dc2626; }
+
+  .filiere-icon {
+    width: 44px; height: 44px; border-radius: 11px;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 10px;
+  }
+
+  /* Icon backgrounds */
+  .fi-gi    { background: #d1fae5; }
+  .fi-med   { background: #dbeafe; }
+  .fi-dr    { background: #ede9fe; }
+  .fi-eco   { background: #fef3c7; }
+  .fi-archi { background: #fee2e2; }
+  .fi-info  { background: #cffafe; }
+  .fi-psy   { background: #fce7f3; }
+  .fi-bio   { background: #ccfbf1; }
+  .fi-hist  { background: #f3e8ff; }
+  .fi-math  { background: #ffedd5; }
+  .fi-gmc   { background: #e0f2fe; }
+  .fi-agro  { background: #dcfce7; }
+  .fi-gest  { background: #fefce8; }
+  .fi-lang  { background: #ede9fe; }
+  .fi-geo   { background: #fef3c7; }
+  .fi-chim  { background: #cffafe; }
+  .fi-elect { background: #ede9fe; }
+  .fi-sante { background: #d1fae5; }
+  .fi-socio { background: #fff7ed; }
+  .fi-com   { background: #fce7f3; }
+
+  .filiere-card h4 {
+    font-size: 13px; font-weight: 700;
+    margin-bottom: 3px; line-height: 1.35;
+  }
+  .filiere-card .membre-count {
+    font-size: 11px; color: var(--text-muted); margin-bottom: 9px;
+  }
+  .filiere-avatars {
+    display: flex; align-items: center;
+  }
+  .avatar-mini {
+    width: 22px; height: 22px; border-radius: 50%;
+    background: var(--primary-gradient);
+    border: 2px solid #fff; margin-left: -6px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 8px; font-weight: 700; color: #fff; overflow: hidden;
+  }
+  .avatar-mini:first-child { margin-left: 0; }
+  .avatar-mini.more {
+    background: #e2e8f0; color: var(--text-muted); font-size: 9px;
+  }
+
+  .rank-badge {
+    position: absolute; top: 10px; right: 10px;
+    background: var(--primary-gradient);
+    color: #fff; font-size: 9px; font-weight: 800;
+    border-radius: 8px; padding: 2px 7px;
+    letter-spacing: .3px;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    
+    
+    
+    
+    .main {
+      margin-left: 0; padding: 16px 16px 32px;
+      max-width: 100vw;
+    }
+    
+    
+    .page-hero { padding: 22px 18px; }
+    .page-hero-text h2 { font-size: 20px; }
+    .page-hero-badge .num { font-size: 28px; }
+    .filieres-grid { grid-template-columns: repeat(auto-fill, minmax(145px, 1fr)); gap: 12px; }
+  }
+
+  @media (max-width: 480px) {
+    .search-bar { display: none; }
+    .main { padding: 16px 12px 28px; }
+    .filieres-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .page-hero-badge { display: none; }
+    .page-hero-text h2 { font-size: 18px; }
+  }
+</style>
+</head>
+<body>
+
+
+
+
+
+<!-- ═══ MAIN CONTENT ═══ -->
+<main class="main">
+
+  <!-- TOP BAR -->
+  <div class="topbar">
+    <div class="topbar-left">
+      <div class="greeting">Explorer 🎓</div>
+      <div class="page-title">Toutes les filières</div>
+    </div>
+    <div class="topbar-right">
+      <div class="search-bar">
+        <input type="text" placeholder="Rechercher une filière...">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      </div>
+      <a href="profil.html" class="profile-link">
+        <div class="profile-avatar-placeholder">KM</div>
+        <span class="online-dot"></span>
+      </a>
+    </div>
+  </div>
+
+  <!-- PAGE HERO -->
+  <div class="page-hero">
+    <div class="page-hero-text">
+      <h2>Les filières les plus<br>étudiées au <span>Cameroun</span></h2>
+      <p>Rejoins la communauté de ta filière, partage<br>tes ressources et progresse avec tes pairs.</p>
+    </div>
+    <div class="page-hero-badge">
+      <div class="num">20</div>
+      <div class="label">Filières disponibles</div>
+    </div>
+  </div>
+
+  <!-- FILIERES SECTION -->
+  <div class="section-header">
+    <h3>Nos filières</h3>
+    <span class="count-badge">20 filières</span>
+  </div>
+
+  <div class="filieres-grid">
+
+    <!-- 1. Génie Informatique -->
+    <a href="groupe-genie-info.html" class="filiere-card c1">
+      <span class="rank-badge">#1</span>
+      <div class="filiere-icon fi-gi">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/>
+        </svg>
+      </div>
+      <h4 style="color:#10b981">Génie Informatique</h4>
+      <p class="membre-count">∞ membres</p>
+      <div class="filiere-avatars">
+        <div class="avatar-mini">G</div><div class="avatar-mini">A</div><div class="avatar-mini">B</div><div class="avatar-mini more">+∞</div>
+      </div>
+    </a>
+
+    <!-- 2. Médecine -->
+    <a href="groupe-medecine.html" class="filiere-card c2">
+      <span class="rank-badge">#2</span>
+      <div class="filiere-icon fi-med">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+        </svg>
+      </div>
+      <h4 style="color:#3b82f6">Médecine</h4>
+      <p class="membre-count">∞ membres</p>
+      <div class="filiere-avatars">
+        <div class="avatar-mini">S</div><div class="avatar-mini">R</div><div class="avatar-mini">M</div><div class="avatar-mini more">+∞</div>
+      </div>
+    </a>
+
+    <!-- 3. Droit -->
+    <a href="groupe-droit.html" class="filiere-card c3">
+      <span class="rank-badge">#3</span>
+      <div class="filiere-icon fi-dr">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#8b5cf6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+        </svg>
+      </div>
+      <h4 style="color:#8b5cf6">Droit</h4>
+      <p class="membre-count">∞ membres</p>
+      <div class="filiere-avatars">
+        <div class="avatar-mini">E</div><div class="avatar-mini">L</div><div class="avatar-mini">K</div><div class="avatar-mini more">+∞</div>
+      </div>
+    </a>
+
+    <!-- 4. Économie & Gestion -->
+    <a href="groupe-economie.html" class="filiere-card c4">
+      <span class="rank-badge">#4</span>
+      <div class="filiere-icon fi-eco">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/>
+        </svg>
+      </div>
+      <h4 style="color:#f59e0b">Économie</h4>
+      <p class="membre-count">∞ membres</p>
+      <div class="filiere-avatars">
+        <div class="avatar-mini">J</div><div class="avatar-mini">P</div><div class="avatar-mini more">+∞</div>
+      </div>
+    </a>
+
+    <!-- 5. Architecture -->
+    <a href="groupe-architecture.html" class="filiere-card c5">
+      <span class="rank-badge">#5</span>
+      <div class="filiere-icon fi-archi">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>
+        </svg>
+      </div>
+      <h4 style="color:#ef4444">Architecture</h4>
+      <p class="membre-count">∞ membres</p>
+      <div class="filiere-avatars">
+        <div class="avatar-mini">A</div><div class="avatar-mini">C</div><div class="avatar-mini more">+∞</div>
+      </div>
+    </a>
+
+    <!-- 6. Informatique -->
+    <a href="groupe-informatique.html" class="filiere-card c6">
+      <span class="rank-badge">#6</span>
+      <div class="filiere-icon fi-info">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#06b6d4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>
+        </svg>
+      </div>
+      <h4 style="color:#06b6d4">Informatique</h4>
+      <p class="membre-count">∞ membres</p>
+      <div class="filiere-avatars">
+        <div class="avatar-mini">T</div><div class="avatar-mini">N</div><div class="avatar-mini more">+∞</div>
+      </div>
+    </a>
+
+    <!-- 7. Psychologie -->
+    <a href="groupe-psychologie.html" class="filiere-card c7">
+      <span class="rank-badge">#7</span>
+      <div class="filiere-icon fi-psy">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ec4899" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/>
+        </svg>
+      </div>
+      <h4 style="color:#ec4899">Psychologie</h4>
+      <p class="membre-count">∞ membres</p>
+      <div class="filiere-avatars">
+        <div class="avatar-mini">F</div><div class="avatar-mini">H</div><div class="avatar-mini more">+∞</div>
+      </div>
+    </a>
+
+    <!-- 8. Biologie -->
+    <a href="groupe-biologie.html" class="filiere-card c8">
+      <span class="rank-badge">#8</span>
+      <div class="filiere-icon fi-bio">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#14b8a6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <!-- DNA / biologie icon -->
+          <path d="M12 2c0 0-4 3-4 7s4 5 4 9-4 4-4 4"/><path d="M12 2c0 0 4 3 4 7s-4 5-4 9 4 4 4 4"/><line x1="8" y1="9" x2="16" y2="9"/><line x1="8" y1="15" x2="16" y2="15"/>
+        </svg>
+      </div>
+      <h4 style="color:#14b8a6">Biologie</h4>
+      <p class="membre-count">∞ membres</p>
+      <div class="filiere-avatars">
+        <div class="avatar-mini">O</div><div class="avatar-mini">I</div><div class="avatar-mini more">+∞</div>
+      </div>
+    </a>
+
+    <!-- 9. Histoire -->
+    <a href="groupe-histoire.html" class="filiere-card c9">
+      <span class="rank-badge">#9</span>
+      <div class="filiere-icon fi-hist">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#a855f7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/>
+        </svg>
+      </div>
+      <h4 style="color:#a855f7">Histoire</h4>
+      <p class="membre-count">∞ membres</p>
+      <div class="filiere-avatars">
+        <div class="avatar-mini">V</div><div class="avatar-mini">W</div><div class="avatar-mini more">+∞</div>
+      </div>
+    </a>
+
+    <!-- 10. Mathématiques -->
+    <a href="groupe-maths.html" class="filiere-card c10">
+      <span class="rank-badge">#10</span>
+      <div class="filiere-icon fi-math">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#f97316" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+          <line x1="5" y1="5" x2="19" y2="19" stroke-dasharray="3 3"/>
+        </svg>
+      </div>
+      <h4 style="color:#f97316">Mathématiques</h4>
+      <p class="membre-count">∞ membres</p>
+      <div class="filiere-avatars">
+        <div class="avatar-mini">Q</div><div class="avatar-mini">X</div><div class="avatar-mini more">+∞</div>
+      </div>
+    </a>
+
+    <!-- 11. Génie Mécanique & Civil -->
+    <a href="groupe-genie-mec.html" class="filiere-card c11">
+      <span class="rank-badge">#11</span>
+      <div class="filiere-icon fi-gmc">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0ea5e9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="3"/>
+          <path d="M19.07 4.93A10 10 0 0 1 21 12a10 10 0 0 1-2.93 7.07M4.93 4.93A10 10 0 0 0 3 12a10 10 0 0 0 2.93 7.07"/>
+          <path d="M12 2v2M12 20v2M2 12h2M20 12h2"/>
+        </svg>
+      </div>
+      <h4 style="color:#0ea5e9">Génie Civil</h4>
+      <p class="membre-count">∞ membres</p>
+      <div class="filiere-avatars">
+        <div class="avatar-mini">D</div><div class="avatar-mini">Y</div><div class="avatar-mini more">+∞</div>
+      </div>
+    </a>
+
+    <!-- 12. Agronomie -->
+    <a href="groupe-agronomie.html" class="filiere-card c12">
+      <span class="rank-badge">#12</span>
+      <div class="filiere-icon fi-agro">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#84cc16" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <!-- Leaf / plant -->
+          <path d="M12 22V12"/><path d="M5 12c0-7 7-10 7-10s7 3 7 10c0 4.56-2.69 8-7 8-4.31 0-7-3.44-7-8z"/><path d="M9 16c1-1.33 2-2 3-2"/>
+        </svg>
+      </div>
+      <h4 style="color:#84cc16">Agronomie</h4>
+      <p class="membre-count">∞ membres</p>
+      <div class="filiere-avatars">
+        <div class="avatar-mini">C</div><div class="avatar-mini">Z</div><div class="avatar-mini more">+∞</div>
+      </div>
+    </a>
+
+    <!-- 13. Gestion & Commerce -->
+    <a href="groupe-gestion.html" class="filiere-card c13">
+      <span class="rank-badge">#13</span>
+      <div class="filiere-icon fi-gest">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#d97706" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <!-- Briefcase -->
+          <rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"/><line x1="12" y1="12" x2="12" y2="12"/>
+        </svg>
+      </div>
+      <h4 style="color:#d97706">Gestion & Commerce</h4>
+      <p class="membre-count">∞ membres</p>
+      <div class="filiere-avatars">
+        <div class="avatar-mini">B</div><div class="avatar-mini">U</div><div class="avatar-mini more">+∞</div>
+      </div>
+    </a>
+
+    <!-- 14. Langues & Lettres -->
+    <a href="groupe-langues.html" class="filiere-card c14">
+      <span class="rank-badge">#14</span>
+      <div class="filiere-icon fi-lang">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#6366f1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <!-- Globe / languages -->
+          <circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/>
+          <path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/>
+        </svg>
+      </div>
+      <h4 style="color:#6366f1">Langues & Lettres</h4>
+      <p class="membre-count">∞ membres</p>
+      <div class="filiere-avatars">
+        <div class="avatar-mini">I</div><div class="avatar-mini">N</div><div class="avatar-mini more">+∞</div>
+      </div>
+    </a>
+
+    <!-- 15. Géographie -->
+    <a href="groupe-geographie.html" class="filiere-card c15">
+      <span class="rank-badge">#15</span>
+      <div class="filiere-icon fi-geo">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#e11d48" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <!-- Map pin -->
+          <path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 1118 0z"/><circle cx="12" cy="10" r="3"/>
+        </svg>
+      </div>
+      <h4 style="color:#e11d48">Géographie</h4>
+      <p class="membre-count">∞ membres</p>
+      <div class="filiere-avatars">
+        <div class="avatar-mini">M</div><div class="avatar-mini">L</div><div class="avatar-mini more">+∞</div>
+      </div>
+    </a>
+
+    <!-- 16. Chimie -->
+    <a href="groupe-chimie.html" class="filiere-card c16">
+      <span class="rank-badge">#16</span>
+      <div class="filiere-icon fi-chim">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0891b2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <!-- Flask / beaker -->
+          <path d="M9 3h6v7l3.5 8.5A1 1 0 0117.6 20H6.4a1 1 0 01-.9-1.5L9 10V3z"/><line x1="6" y1="3" x2="18" y2="3"/>
+        </svg>
+      </div>
+      <h4 style="color:#0891b2">Chimie</h4>
+      <p class="membre-count">∞ membres</p>
+      <div class="filiere-avatars">
+        <div class="avatar-mini">K</div><div class="avatar-mini">R</div><div class="avatar-mini more">+∞</div>
+      </div>
+    </a>
+
+    <!-- 17. Électronique & Électrotechnique -->
+    <a href="groupe-electronique.html" class="filiere-card c17">
+      <span class="rank-badge">#17</span>
+      <div class="filiere-icon fi-elect">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#7c3aed" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <!-- Zap / lightning -->
+          <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+        </svg>
+      </div>
+      <h4 style="color:#7c3aed">Électronique</h4>
+      <p class="membre-count">∞ membres</p>
+      <div class="filiere-avatars">
+        <div class="avatar-mini">P</div><div class="avatar-mini">H</div><div class="avatar-mini more">+∞</div>
+      </div>
+    </a>
+
+    <!-- 18. Sciences de la Santé (Pharmacie / Infirmerie) -->
+    <a href="groupe-sante.html" class="filiere-card c18">
+      <span class="rank-badge">#18</span>
+      <div class="filiere-icon fi-sante">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <!-- Cross / santé -->
+          <rect x="3" y="3" width="18" height="18" rx="3"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/>
+        </svg>
+      </div>
+      <h4 style="color:#059669">Sciences de la Santé</h4>
+      <p class="membre-count">∞ membres</p>
+      <div class="filiere-avatars">
+        <div class="avatar-mini">A</div><div class="avatar-mini">E</div><div class="avatar-mini more">+∞</div>
+      </div>
+    </a>
+
+    <!-- 19. Sociologie -->
+    <a href="groupe-sociologie.html" class="filiere-card c19">
+      <span class="rank-badge">#19</span>
+      <div class="filiere-icon fi-socio">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <!-- Users group -->
+          <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/>
+          <path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/>
+        </svg>
+      </div>
+      <h4 style="color:#b45309">Sociologie</h4>
+      <p class="membre-count">∞ membres</p>
+      <div class="filiere-avatars">
+        <div class="avatar-mini">O</div><div class="avatar-mini">T</div><div class="avatar-mini more">+∞</div>
+      </div>
+    </a>
+
+    <!-- 20. Communication & Journalisme -->
+    <a href="groupe-communication.html" class="filiere-card c20">
+      <span class="rank-badge">#20</span>
+      <div class="filiere-icon fi-com">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#dc2626" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <!-- Mic / communication -->
+          <path d="M12 1a3 3 0 00-3 3v8a3 3 0 006 0V4a3 3 0 00-3-3z"/>
+          <path d="M19 10v2a7 7 0 01-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/>
+        </svg>
+      </div>
+      <h4 style="color:#dc2626">Communication</h4>
+      <p class="membre-count">∞ membres</p>
+      <div class="filiere-avatars">
+        <div class="avatar-mini">S</div><div class="avatar-mini">G</div><div class="avatar-mini more">+∞</div>
+      </div>
+    </a>
+
+  </div>
+
+</main>
+
+<!-- ═══ JAVASCRIPT ═══ -->
+<script>
+  const menuToggle = document.getElementById('menuToggle');
+  const sidebar    = document.getElementById('sidebar');
+  const overlay    = document.getElementById('sidebarOverlay');
+
+  menuToggle.addEventListener('click', () => {
+    sidebar.classList.toggle('open');
+    overlay.classList.toggle('open');
+  });
+  overlay.addEventListener('click', () => {
+    sidebar.classList.remove('open');
+    overlay.classList.remove('open');
+  });
+
+  // Search filter
+  const searchInput = document.querySelector('.search-bar input');
+  const cards = document.querySelectorAll('.filiere-card');
+  searchInput.addEventListener('input', () => {
+    const q = searchInput.value.toLowerCase();
+    cards.forEach(card => {
+      const name = card.querySelector('h4').textContent.toLowerCase();
+      card.style.display = name.includes(q) ? 'block' : 'none';
+    });
+  });
+</script>
+
+</body>
+</html>
